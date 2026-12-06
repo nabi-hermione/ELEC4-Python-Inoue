@@ -135,6 +135,73 @@ def search_student(students):
 
     print("\nStudent record not found.")
 
+# update student information and save the changes
+def update_student(students):
+    print("\n===== UPDATE STUDENT =====")
+
+    student_id = input("Enter student ID to update: ").strip()
+
+    for student in students:
+        if student["id"].lower() == student_id.lower():
+            print("\n===== CURRENT INFORMATION =====")
+            print(f"Student ID: {student['id']}")
+            print(f"Full Name: {student['name']}")
+            print(f"Course/Section: {student['course_section']}")
+            print(f"General Average: {student['average']:.2f}")
+
+            print("\nPress Enter to keep the current information.")
+
+            while True:
+                new_name = input("Enter new full name: ").strip()
+
+                if "|" in new_name:
+                    print("Full name cannot contain '|'.")
+                else:
+                    break
+
+            while True:
+                new_course = input("Enter new course/section: ").strip()
+
+                if "|" in new_course:
+                    print("Course/Section cannot contain '|'.")
+                else:
+                    break
+
+            while True:
+                try:
+                    new_average = input(
+                        "Enter new general average (0-100): "
+                    ).strip()
+
+                    if not new_average:
+                        average = student["average"]
+                        break
+
+                    average = float(new_average)
+
+                    if not 0 <= average <= 100:
+                        print("Average must be between 0 and 100.")
+                        continue
+
+                    break
+
+                except ValueError:
+                    print("Invalid input. Please enter numbers only.")
+
+            if new_name:
+                student["name"] = new_name
+
+            if new_course:
+                student["course_section"] = new_course
+
+            student["average"] = average
+
+            save_students(students)
+            print("\nStudent record updated and saved successfully!")
+            return
+
+    print("\nStudent record not found.")
+
 # display menu and handle user choices
 def main():
     students = load_students()
@@ -147,9 +214,10 @@ def main():
         print("1. Add Student")
         print("2. Display All Students")
         print("3. Search Student by ID")
-        print("4. Exit")
+        print("4. Update Student Information")
+        print("5. Exit")
 
-        choice = input("Enter your choice (1-4): ").strip()
+        choice = input("Enter your choice (1-5): ").strip()
 
         if choice == "1":
             add_student(students)
@@ -158,10 +226,12 @@ def main():
         elif choice == "3":
             search_student(students)
         elif choice == "4":
-            print("Thank you for using the program!")
+            update_student(students)
+        elif choice == "5":
+            print("\nThank you for using the program!")
             break
         else:
-            print("Invalid choice. Please select from 1 to 4.")
+            print("\nInvalid choice. Please select from 1 to 5.")
 
 if __name__ == "__main__":
     main()
