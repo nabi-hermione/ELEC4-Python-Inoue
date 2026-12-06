@@ -55,29 +55,80 @@ class Student:
         print(f"Subject: {self.subject.display_subject()}")
         print(f"Grade: {self.get_grade():.2f}")
 
+# organize students under one section
+class Section:
+    def __init__(self, name):
+        self.name = name
+        self.students = []
 
-# test the student and subject classes
+    # add a student to the section
+    def add_student(self, student):
+        if student.section == self.name:
+            self.students.append(student)
+        else:
+            print(f"Cannot add {student.name}. Section does not match.")
+
+    # display all students in the section
+    def display_students(self):
+        print(f"\n===== SECTION: {self.name} =====")
+
+        if not self.students:
+            print("No students enrolled.")
+            return
+
+        for number, student in enumerate(self.students, start=1):
+            print(f"\n===== STUDENT {number} =====")
+            student.display_info()
+
+        print(f"\nTotal Students: {len(self.students)}")
+
+# create student objects and demonstrate the classes
 def main():
-    python_subject = Subject("LNO1_ELEC4", "Python Programming")
+    subjects = [
+        Subject("LN01_CAP 102", "Capstone Project 2"),
+        Subject("LNO1_ELEC3", "Elective 3"),
+        Subject("LNO1_ELEC4", "Elective 4"),
+        Subject("LNO1_IAS 102", "Information Assurance and Security 2"),
+        Subject("LNO1_SA 101", "System Administration"),
+        Subject("LNO1_SIA 101", "Systems Integration and Architecture")
+    ]
+    bsit_section = Section("IV-BSIT B")
 
-    student = Student(
-        "23-LN-5854",
-        "Kate Diane Inoue",
-        "IV-BSIT B",
-        python_subject,
-        95
+    student1 = Student(
+        "23-LN-5854", "Kate Diane Inoue",
+        "IV-BSIT B", subjects[0], 95
     )
 
-    print("\n===== ORIGINAL STUDENT INFORMATION =====")
-    student.display_info()
+    student2 = Student(
+        "23-LN-5855", "Kim Taehyung",
+        "IV-BSIT B", subjects[1], 92
+    )
 
-    print("\n===== UPDATED STUDENT INFORMATION =====")
-    student.update_info(grade=97)
-    student.display_info()
+    student3 = Student(
+        "23-LN-5856", "Kim Namjoon",
+        "IV-BSIT B", subjects[2], 94
+    )
 
+    # add students to the section
+    bsit_section.add_student(student1)
+    bsit_section.add_student(student2)
+    bsit_section.add_student(student3)
+
+    print("\n===== ORIGINAL STUDENT RECORDS =====")
+    bsit_section.display_students()
+
+    # update one student's information
+    print("\n===== UPDATE STUDENT INFORMATION =====")
+    student2.update_info(name="Kim Tae Hyung", grade=97)
+    print("\nStudent information updated successfully!")
+
+    print("\n===== UPDATED STUDENT RECORDS =====")
+    bsit_section.display_students()
+
+    # check if invalid grades are rejected
     print("\n===== INVALID GRADE TEST =====")
-    student.set_grade(110)
-    print(f"Current Grade: {student.get_grade():.2f}")
+    student2.set_grade(110)
+    print(f"Current Grade: {student2.get_grade():.2f}")
 
 if __name__ == "__main__":
     main()
