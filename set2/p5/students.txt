@@ -1,0 +1,5 @@
+23-LN-5853|Kate Diane Inoue|IV-BSIT-B|96.00
+23-LN-5854|Kim Taehyung|IV-BSIT-C|97.00
+23-LN-5855|Jeon Jungkook|IV-BSIT-B|97.00
+23-LN-5856|Kim Seokjin|IV-BSIT-A|92.00
+23-LN-5857|Min Yoongi|IV-BSIT-B|96.00
