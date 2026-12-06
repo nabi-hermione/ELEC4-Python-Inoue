@@ -37,13 +37,91 @@ def load_students():
     return students
 
 
-# start the student information system
+# save all student records to the text file
+def save_students(students):
+    with open(FILE_PATH, "w", encoding="utf-8") as file:
+        for student in students:
+            file.write(
+                f"{student['id']}|{student['name']}|"
+                f"{student['course_section']}|{student['average']:.2f}\n"
+            )
+
+# add a new student and save the record
+def add_student(students):
+    print("\n===== ADD STUDENT =====")
+
+    while True:
+        student_id = input("Enter student ID: ").strip()
+
+        if not student_id:
+            print("Student ID cannot be empty.")
+        elif any(student["id"] == student_id for student in students):
+            print("Student ID already exists.")
+        elif "|" in student_id:
+            print("Student ID cannot contain '|'.")
+        else:
+            break
+
+    while True:
+        full_name = input("Enter full name: ").strip()
+
+        if full_name and "|" not in full_name:
+            break
+
+        print("Please enter a valid full name.")
+
+    while True:
+        course_section = input("Enter course/section: ").strip()
+
+        if course_section and "|" not in course_section:
+            break
+
+        print("Please enter a valid course/section.")
+
+    while True:
+        try:
+            average = float(input("Enter general average (0-100): "))
+
+            if not 0 <= average <= 100:
+                print("Average must be between 0 and 100.")
+                continue
+
+            break
+
+        except ValueError:
+            print("Invalid input. Please enter numbers only.")
+
+    students.append({
+        "id": student_id,
+        "name": full_name,
+        "course_section": course_section,
+        "average": average
+    })
+
+    save_students(students)
+    print("\nStudent record added and saved successfully!")
+
+# display menu and handle user choices
 def main():
     students = load_students()
 
     print("\n===== STUDENT INFORMATION FILE SYSTEM =====")
     print(f"Loaded student records: {len(students)}")
 
+    while True:
+        print("\n===== MAIN MENU =====")
+        print("1. Add Student")
+        print("2. Exit")
+
+        choice = input("Enter your choice (1-2): ").strip()
+
+        if choice == "1":
+            add_student(students)
+        elif choice == "2":
+            print("\nThank you for using the program!")
+            break
+        else:
+            print("Invalid choice. Please select from 1 to 2.")
 
 if __name__ == "__main__":
     main()
