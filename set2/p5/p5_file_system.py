@@ -101,6 +101,40 @@ def add_student(students):
     save_students(students)
     print("\nStudent record added and saved successfully!")
 
+# display all saved student records
+def display_students(students):
+    print("\n===== ALL STUDENT RECORDS =====")
+
+    if not students:
+        print("No student records available.")
+        return
+
+    for number, student in enumerate(students, start=1):
+        print(f"\nStudent {number}")
+        print(f"Student ID: {student['id']}")
+        print(f"Full Name: {student['name']}")
+        print(f"Course/Section: {student['course_section']}")
+        print(f"General Average: {student['average']:.2f}")
+
+    print(f"\nTotal Students: {len(students)}")
+
+# search for a student using their ID
+def search_student(students):
+    print("\n===== SEARCH STUDENT =====")
+
+    student_id = input("Enter student ID to search: ").strip()
+
+    for student in students:
+        if student["id"].lower() == student_id.lower():
+            print("\n===== STUDENT FOUND =====")
+            print(f"Student ID: {student['id']}")
+            print(f"Full Name: {student['name']}")
+            print(f"Course/Section: {student['course_section']}")
+            print(f"General Average: {student['average']:.2f}")
+            return
+
+    print("\nStudent record not found.")
+
 # display menu and handle user choices
 def main():
     students = load_students()
@@ -111,17 +145,23 @@ def main():
     while True:
         print("\n===== MAIN MENU =====")
         print("1. Add Student")
-        print("2. Exit")
+        print("2. Display All Students")
+        print("3. Search Student by ID")
+        print("4. Exit")
 
-        choice = input("Enter your choice (1-2): ").strip()
+        choice = input("Enter your choice (1-4): ").strip()
 
         if choice == "1":
             add_student(students)
         elif choice == "2":
-            print("\nThank you for using the program!")
+            display_students(students)
+        elif choice == "3":
+            search_student(students)
+        elif choice == "4":
+            print("Thank you for using the program!")
             break
         else:
-            print("Invalid choice. Please select from 1 to 2.")
+            print("Invalid choice. Please select from 1 to 4.")
 
 if __name__ == "__main__":
     main()
